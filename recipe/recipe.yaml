@@ -12,7 +12,7 @@ source:
   sha256: 37cd80eda2c3bea3b8dacab324d8215ef9098c1c51d8bffd0a2d1a26d077341e
 
 build:
-  number: 2
+  number: 3
   script:
     - if: unix
       then: export CMAKE_BUILD_PARALLEL_LEVEL=${CPU_COUNT}
@@ -102,14 +102,12 @@ tests:
         - pyg4ometry.pyoce
       files:
         - if: win
-          then:
-            - Scripts/pyg4ometry*
-            - Lib/site-packages/pyg4ometry/**
-            - Lib/site-packages/pyg4ometry-${{ version }}.dist-info/**
-          else:
-            - bin/pyg4ometry
-            - lib/python*/site-packages/pyg4ometry/**
-            - lib/python*/site-packages/pyg4ometry-${{ version }}.dist-info/**
+          then: Scripts/pyg4ometry*
+          else: bin/pyg4ometry
+        # site-packages moves between Python versions on Windows (Lib/ up to
+        # 3.14, lib/python/ from 3.15), so do not spell out the prefix
+        - "**/site-packages/pyg4ometry/**"
+        - "**/site-packages/pyg4ometry-${{ version }}.dist-info/**"
         - etc/conda/test-files/pyg4ometry/**
 
 about:
